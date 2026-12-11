@@ -11,7 +11,7 @@ from scipy.special import logsumexp
 from scipy.stats import multivariate_normal
 
 from cam_clay import Conditions, admissible, decode, exact_curve, validate_bounds
-from dataset import observation_grid
+from dataset import DATA_DIR, observation_grid
 from network import ProtocolDiT, diffusion, encode_context
 
 FORMAT = "finite_protocol_dit_v1"
@@ -510,7 +510,7 @@ def infer(checkpoint, law, output, raw_only=False):
     torch.set_num_threads(1)
     network, saved = load(checkpoint)
     case = saved["metadata"]["dataset"]
-    grid = observation_grid(Path(__file__).resolve().parent / (case + "_protocol.csv"))
+    grid = observation_grid(DATA_DIR / f"{case}_protocol.csv")
     selected = grid["encoder_point"] == 1
     t = grid["time_s"]
     target = grid["rsf_" + law + "_mu"]

@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from cam_clay import Conditions, decode, physical_penalty, physics_features
-from dataset import load_dataset
+from dataset import DATA_DIR, load_dataset
 from network import ProtocolDiT, diffusion, encode_context
 
 FORMAT = "finite_protocol_dit_v1"
@@ -137,7 +137,6 @@ if __name__ == "__main__":
     parser.add_argument("--updates", type=int, help="Default: 2000 for quartz and 6000 for kaolinite.")
     parser.add_argument("--output", type=Path, help="Output PyTorch checkpoint.")
     args = parser.parse_args()
-    data = Path(__file__).resolve().parent
     updates = (6000 if args.case == "kaolinite" else 2000) if args.updates is None else args.updates
-    train(data / (args.case + "_train.csv"), args.output or Path(args.case + ".pt"),
-          validation_path=data / (args.case + "_validation.csv"), updates=updates, seed=741, batch_size=64)
+    train(DATA_DIR / f"{args.case}_train.csv", args.output or Path(f"{args.case}.pt"),
+          validation_path=DATA_DIR / f"{args.case}_validation.csv", updates=updates, seed=741, batch_size=64)

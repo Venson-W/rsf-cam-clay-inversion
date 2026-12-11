@@ -8,6 +8,8 @@ import torch
 
 from cam_clay import Conditions, admissible, encode, validate_bounds
 
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+
 
 def observation_grid(path):
     return np.genfromtxt(str(path), names=True, delimiter=",", dtype=np.float64)
