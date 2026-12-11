@@ -1,11 +1,13 @@
 # RSF to Cam–Clay inversion
 
-Infer rate-sensitive Cam–Clay parameters from rate-and-state friction histories with a physics-informed diffusion Transformer. Run from this directory:
+Infer rate-sensitive Cam–Clay parameters from rate-and-state friction histories with a physics-informed diffusion Transformer. The Python scripts and dependencies are in [source/code](source/code/). The datasets are in [source/data](source/data/).
+
+Run these commands from the repository root.
 
 ```sh
-python -m pip install -r requirements.txt
-python train.py dry
-python infer.py dry.pt aging dry_aging_parameters.csv
+python -m pip install -r source/code/requirements.txt
+python source/code/train.py dry --output results/dry.pt
+python source/code/infer.py results/dry.pt aging results/dry_aging_parameters.csv
 ```
 
 Choose `dry` or `wet` for quartz (2,000 updates) or `kaolinite` (6,000). Each uses seed 741 and batches of 64. Inference accepts `aging` or `slip` and applies the constitutive correction by default. Add `--raw-only` to return the 64 network proposals.
